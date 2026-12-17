@@ -1,0 +1,1236 @@
+{
+  "dataset": {
+    "n_rows": 40000,
+    "failure_rate": 0.204475,
+    "n_tenants": 60,
+    "held_out_tenants": [
+      "tenant_005",
+      "tenant_006",
+      "tenant_012",
+      "tenant_023",
+      "tenant_032",
+      "tenant_034",
+      "tenant_039",
+      "tenant_040",
+      "tenant_047",
+      "tenant_053",
+      "tenant_055",
+      "tenant_059"
+    ],
+    "train_core_rows": 26718,
+    "val_time_rows": 5366,
+    "val_tenant_rows": 6539,
+    "val_reality_rows": 1377
+  },
+  "leakage_experiment": {
+    "leaky_columns": [
+      "actual_duration_s",
+      "retry_count",
+      "partial_bytes_transferred",
+      "error_code"
+    ],
+    "leaky_val_reality": {
+      "roc_auc": 1.0,
+      "pr_auc": 1.0,
+      "brier": 3.3720542579901455e-10,
+      "ece": 1.485715157672143e-05,
+      "mean_cost_no_abstain": 0.0,
+      "cost_details_no_abstain": {
+        "n": 1377,
+        "total_cost": 0.0,
+        "mean_cost": 0.0,
+        "fn": 0,
+        "fp": 0,
+        "tp": 311,
+        "tn": 1066,
+        "abstain_count": 0,
+        "abstain_rate": 0.0,
+        "alert_rate": 0.22585330428467684
+      }
+    }
+  },
+  "random_vs_reality": {
+    "random_split_clean_features": {
+      "roc_auc": 0.6150844296847026,
+      "pr_auc": 0.2875642848512504,
+      "brier": 0.15831483935654428,
+      "ece": 0.010678654862990283,
+      "mean_cost_no_abstain": 1.616,
+      "cost_details_no_abstain": {
+        "n": 8000,
+        "total_cost": 12928.0,
+        "mean_cost": 1.616,
+        "fn": 21,
+        "fp": 6254,
+        "tp": 1615,
+        "tn": 110,
+        "abstain_count": 0,
+        "abstain_rate": 0.0,
+        "alert_rate": 0.983625
+      }
+    },
+    "random_split_with_tenant_id": {
+      "roc_auc": 0.6236531244669358,
+      "pr_auc": 0.29287367922173446,
+      "brier": 0.1576471369849577,
+      "ece": 0.006256203179001503,
+      "mean_cost_no_abstain": 1.602,
+      "cost_details_no_abstain": {
+        "n": 8000,
+        "total_cost": 12816.0,
+        "mean_cost": 1.602,
+        "fn": 11,
+        "fp": 6298,
+        "tp": 1625,
+        "tn": 66,
+        "abstain_count": 0,
+        "abstain_rate": 0.0,
+        "alert_rate": 0.990375
+      }
+    },
+    "val_reality_clean_lgb": {
+      "roc_auc": 0.6079040557904961,
+      "pr_auc": 0.3154530438888452,
+      "brier": 0.1705808180846463,
+      "ece": 0.025074605890707632,
+      "mean_cost_no_abstain": 1.5482933914306463,
+      "cost_details_no_abstain": {
+        "n": 1377,
+        "total_cost": 2132.0,
+        "mean_cost": 1.5482933914306463,
+        "fn": 0,
+        "fp": 1066,
+        "tp": 311,
+        "tn": 0,
+        "abstain_count": 0,
+        "abstain_rate": 0.0,
+        "alert_rate": 1.0
+      },
+      "mean_cost_with_abstain": 4.0,
+      "abstain_rate": 1.0,
+      "cost_details_with_abstain": {
+        "n": 1377,
+        "total_cost": 5508.0,
+        "mean_cost": 4.0,
+        "fn": 0,
+        "fp": 0,
+        "tp": 0,
+        "tn": 0,
+        "abstain_count": 1377,
+        "abstain_rate": 1.0,
+        "alert_rate": 0.0
+      }
+    }
+  },
+  "tuning_log": [
+    {
+      "params": {
+        "n_estimators": 250,
+        "learning_rate": 0.03,
+        "num_leaves": 15,
+        "max_depth": 4,
+        "min_child_samples": 80
+      },
+      "oof_roc_auc": 0.6231911590067563,
+      "oof_brier": 0.15534742833385454,
+      "oof_mean_cost": 1.5963021184220376
+    },
+    {
+      "params": {
+        "n_estimators": 350,
+        "learning_rate": 0.03,
+        "num_leaves": 31,
+        "max_depth": 6,
+        "min_child_samples": 60
+      },
+      "oof_roc_auc": 0.6124143148438194,
+      "oof_brier": 0.15669486566241295,
+      "oof_mean_cost": 1.613069840556928
+    },
+    {
+      "params": {
+        "n_estimators": 450,
+        "learning_rate": 0.02,
+        "num_leaves": 31,
+        "max_depth": 5,
+        "min_child_samples": 100
+      },
+      "oof_roc_auc": 0.6190113664596953,
+      "oof_brier": 0.15584609310007552,
+      "oof_mean_cost": 1.6125458492402125
+    },
+    {
+      "params": {
+        "n_estimators": 300,
+        "learning_rate": 0.04,
+        "num_leaves": 63,
+        "max_depth": 7,
+        "min_child_samples": 50
+      },
+      "oof_roc_auc": 0.6016987193168523,
+      "oof_brier": 0.15834628115443689,
+      "oof_mean_cost": 1.6578336701848941
+    }
+  ],
+  "best_lgb_params": {
+    "n_estimators": 250,
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "max_depth": 4,
+    "min_child_samples": 80
+  },
+  "model_results": {
+    "DummyBaseline": {
+      "val_time_only": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.19120387625792024,
+        "brier": 0.15472193119399055,
+        "ece": 0.00877366697136342,
+        "mean_cost_no_abstain": 1.6175922474841595,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8680.0,
+          "mean_cost": 1.6175922474841595,
+          "fn": 0,
+          "fp": 4340,
+          "tp": 1026,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 1.6466641818859487,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8836.0,
+          "mean_cost": 1.6466641818859487,
+          "fn": 0,
+          "fp": 4302,
+          "tp": 1006,
+          "tn": 0,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9891912038762579
+        }
+      },
+      "val_tenant_only": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.22923994494571034,
+        "brier": 0.17754528074121156,
+        "ece": 0.029262401716426745,
+        "mean_cost_no_abstain": 1.5415201101085794,
+        "cost_details_no_abstain": {
+          "n": 6539,
+          "total_cost": 10080.0,
+          "mean_cost": 1.5415201101085794,
+          "fn": 0,
+          "fp": 5040,
+          "tp": 1499,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 6539,
+          "total_cost": 26156.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 6539,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_reality_combined": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.22585330428467684,
+        "brier": 0.17551314423856582,
+        "ece": 0.025875761055393215,
+        "mean_cost_no_abstain": 1.5482933914306463,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2132.0,
+          "mean_cost": 1.5482933914306463,
+          "fn": 0,
+          "fp": 1066,
+          "tp": 311,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.5,
+        "pr_auc": 0.2135220599307333,
+        "brier": 0.16811384378634547,
+        "ece": 0.013544516701449683,
+        "mean_cost_no_abstain": 1.5729558801385333,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 20892.0,
+          "mean_cost": 1.5729558801385333,
+          "fn": 0,
+          "fp": 10446,
+          "tp": 2836,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 3.049239572353561,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40500.0,
+          "mean_cost": 3.049239572353561,
+          "fn": 0,
+          "fp": 4302,
+          "tp": 1006,
+          "tn": 0,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.3996386086432766
+        }
+      }
+    },
+    "LogisticRegression": {
+      "val_time_only": {
+        "roc_auc": 0.6222940864706569,
+        "pr_auc": 0.2820531406142218,
+        "brier": 0.14993762593481488,
+        "ece": 0.00871291374041527,
+        "mean_cost_no_abstain": 1.6175922474841595,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8680.0,
+          "mean_cost": 1.6175922474841595,
+          "fn": 0,
+          "fp": 4340,
+          "tp": 1026,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 1.6466641818859487,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8836.0,
+          "mean_cost": 1.6466641818859487,
+          "fn": 0,
+          "fp": 4302,
+          "tp": 1006,
+          "tn": 0,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9891912038762579
+        }
+      },
+      "val_tenant_only": {
+        "roc_auc": 0.5975027002128404,
+        "pr_auc": 0.31354936052871285,
+        "brier": 0.17327115386273478,
+        "ece": 0.03104571024727685,
+        "mean_cost_no_abstain": 1.5415201101085794,
+        "cost_details_no_abstain": {
+          "n": 6539,
+          "total_cost": 10080.0,
+          "mean_cost": 1.5415201101085794,
+          "fn": 0,
+          "fp": 5040,
+          "tp": 1499,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 6539,
+          "total_cost": 26156.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 6539,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_reality_combined": {
+        "roc_auc": 0.5995035080204871,
+        "pr_auc": 0.3079004977812387,
+        "brier": 0.1713768390655637,
+        "ece": 0.026051008330842337,
+        "mean_cost_no_abstain": 1.5482933914306463,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2132.0,
+          "mean_cost": 1.5482933914306463,
+          "fn": 0,
+          "fp": 1066,
+          "tp": 311,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.6072466985155979,
+        "pr_auc": 0.29936770752751274,
+        "brier": 0.16364789062399643,
+        "ece": 0.015173577988364257,
+        "mean_cost_no_abstain": 1.5729558801385333,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 20892.0,
+          "mean_cost": 1.5729558801385333,
+          "fn": 0,
+          "fp": 10446,
+          "tp": 2836,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 3.049239572353561,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40500.0,
+          "mean_cost": 3.049239572353561,
+          "fn": 0,
+          "fp": 4302,
+          "tp": 1006,
+          "tn": 0,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.3996386086432766
+        }
+      }
+    },
+    "LightGBM_Tuned": {
+      "val_time_only": {
+        "roc_auc": 0.6198848375418833,
+        "pr_auc": 0.27137641014247804,
+        "brier": 0.15037688584912645,
+        "ece": 0.009447536137848161,
+        "mean_cost_no_abstain": 1.615355944837868,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8668.0,
+          "mean_cost": 1.615355944837868,
+          "fn": 0,
+          "fp": 4334,
+          "tp": 1026,
+          "tn": 6,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9988818486768543
+        },
+        "mean_cost_with_abstain": 1.6444278792396572,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8824.0,
+          "mean_cost": 1.6444278792396572,
+          "fn": 0,
+          "fp": 4296,
+          "tp": 1006,
+          "tn": 6,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9880730525531122
+        }
+      },
+      "val_tenant_only": {
+        "roc_auc": 0.5998344134184694,
+        "pr_auc": 0.31176505547999656,
+        "brier": 0.1733094472808658,
+        "ece": 0.030035156544323403,
+        "mean_cost_no_abstain": 1.540296681449763,
+        "cost_details_no_abstain": {
+          "n": 6539,
+          "total_cost": 10072.0,
+          "mean_cost": 1.540296681449763,
+          "fn": 0,
+          "fp": 5036,
+          "tp": 1499,
+          "tn": 4,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9993882856705918
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 6539,
+          "total_cost": 26156.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 6539,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_reality_combined": {
+        "roc_auc": 0.6079040557904961,
+        "pr_auc": 0.3154530438888452,
+        "brier": 0.1705808180846463,
+        "ece": 0.025074605890707632,
+        "mean_cost_no_abstain": 1.5482933914306463,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2132.0,
+          "mean_cost": 1.5482933914306463,
+          "fn": 0,
+          "fp": 1066,
+          "tp": 311,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.608268138079726,
+        "pr_auc": 0.29550142578469646,
+        "brier": 0.16376167984780546,
+        "ece": 0.015513503432604244,
+        "mean_cost_no_abstain": 1.5714500828188527,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 20872.0,
+          "mean_cost": 1.5714500828188527,
+          "fn": 0,
+          "fp": 10436,
+          "tp": 2836,
+          "tn": 10,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9992471013401596
+        },
+        "mean_cost_with_abstain": 3.0483360939617525,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40488.0,
+          "mean_cost": 3.0483360939617525,
+          "fn": 0,
+          "fp": 4296,
+          "tp": 1006,
+          "tn": 6,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.39918686944737236
+        }
+      }
+    },
+    "XGBoost": {
+      "val_time_only": {
+        "roc_auc": 0.6161485703506077,
+        "pr_auc": 0.26990961923914186,
+        "brier": 0.1507939587654611,
+        "ece": 0.01700375720780818,
+        "mean_cost_no_abstain": 1.6209467014535968,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8698.0,
+          "mean_cost": 1.6209467014535968,
+          "fn": 14,
+          "fp": 4209,
+          "tp": 1012,
+          "tn": 131,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9729780096906449
+        },
+        "mean_cost_with_abstain": 1.6500186358553857,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8854.0,
+          "mean_cost": 1.6500186358553857,
+          "fn": 14,
+          "fp": 4171,
+          "tp": 992,
+          "tn": 131,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9621692135669028
+        }
+      },
+      "val_tenant_only": {
+        "roc_auc": 0.5963431970520029,
+        "pr_auc": 0.3093255456921654,
+        "brier": 0.17386736586092008,
+        "ece": 0.03056366006398094,
+        "mean_cost_no_abstain": 1.5537543966967426,
+        "cost_details_no_abstain": {
+          "n": 6539,
+          "total_cost": 10160.0,
+          "mean_cost": 1.5537543966967426,
+          "fn": 21,
+          "fp": 4870,
+          "tp": 1478,
+          "tn": 170,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.97079064077076
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 6539,
+          "total_cost": 26156.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 6539,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_reality_combined": {
+        "roc_auc": 0.6098103919451264,
+        "pr_auc": 0.31375072719565195,
+        "brier": 0.17066408175429412,
+        "ece": 0.027450631457173306,
+        "mean_cost_no_abstain": 1.5628177196804647,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2152.0,
+          "mean_cost": 1.5628177196804647,
+          "fn": 4,
+          "fp": 1036,
+          "tp": 307,
+          "tn": 30,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9753086419753086
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.6052240557726255,
+        "pr_auc": 0.2935708710286308,
+        "brier": 0.16421348657398613,
+        "ece": 0.021787437402915756,
+        "mean_cost_no_abstain": 1.5818400843246498,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 21010.0,
+          "mean_cost": 1.5818400843246498,
+          "fn": 39,
+          "fp": 10115,
+          "tp": 2797,
+          "tn": 331,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9721427495859057
+        },
+        "mean_cost_with_abstain": 3.050594789941274,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40518.0,
+          "mean_cost": 3.050594789941274,
+          "fn": 14,
+          "fp": 4171,
+          "tp": 992,
+          "tn": 131,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.38872157807559105
+        }
+      }
+    }
+  },
+  "group_kfold_5_lgb": [
+    {
+      "fold": 0,
+      "roc_auc": 0.6225979591565123,
+      "mean_cost": 1.5868181250780178,
+      "brier": 0.15842231892589245
+    },
+    {
+      "fold": 1,
+      "roc_auc": 0.6231712103463194,
+      "mean_cost": 1.564923692769577,
+      "brier": 0.1663791364854136
+    },
+    {
+      "fold": 2,
+      "roc_auc": 0.6279762746938681,
+      "mean_cost": 1.58275,
+      "brier": 0.15997191304968747
+    },
+    {
+      "fold": 3,
+      "roc_auc": 0.6215545215545215,
+      "mean_cost": 1.6109650769808486,
+      "brier": 0.15251686345688073
+    },
+    {
+      "fold": 4,
+      "roc_auc": 0.6108231582644171,
+      "mean_cost": 1.6142892830377218,
+      "brier": 0.1518608604563792
+    }
+  ],
+  "expanding_time_cv_lgb": [
+    {
+      "val_month": "2026-03",
+      "n_val": 7003,
+      "roc_auc": 0.6215706411303448,
+      "mean_cost": 1.5907468227902328,
+      "brier": 0.15691345719618494
+    },
+    {
+      "val_month": "2026-04",
+      "n_val": 6632,
+      "roc_auc": 0.6088267804704628,
+      "mean_cost": 1.5756936067551266,
+      "brier": 0.16356479990988787
+    },
+    {
+      "val_month": "2026-05",
+      "n_val": 6680,
+      "roc_auc": 0.6145460261099777,
+      "mean_cost": 1.587125748502994,
+      "brier": 0.1598621099270356
+    },
+    {
+      "val_month": "2026-06",
+      "n_val": 6743,
+      "roc_auc": 0.6196082305291967,
+      "mean_cost": 1.6034406050719265,
+      "brier": 0.15425661212207598
+    }
+  ],
+  "calibration_comparison": {
+    "none": {
+      "val_reality": {
+        "roc_auc": 0.6079040557904961,
+        "pr_auc": 0.3154530438888452,
+        "brier": 0.1705808180846463,
+        "ece": 0.025074605890707632,
+        "mean_cost_no_abstain": 1.5482933914306463,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2132.0,
+          "mean_cost": 1.5482933914306463,
+          "fn": 0,
+          "fp": 1066,
+          "tp": 311,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_time_only": {
+        "roc_auc": 0.6198848375418833,
+        "pr_auc": 0.27137641014247804,
+        "brier": 0.15037688584912645,
+        "ece": 0.009447536137848161,
+        "mean_cost_no_abstain": 1.615355944837868,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8668.0,
+          "mean_cost": 1.615355944837868,
+          "fn": 0,
+          "fp": 4334,
+          "tp": 1026,
+          "tn": 6,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9988818486768543
+        },
+        "mean_cost_with_abstain": 1.6444278792396572,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8824.0,
+          "mean_cost": 1.6444278792396572,
+          "fn": 0,
+          "fp": 4296,
+          "tp": 1006,
+          "tn": 6,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9880730525531122
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.608268138079726,
+        "pr_auc": 0.29550142578469646,
+        "brier": 0.16376167984780546,
+        "ece": 0.015513503432604244,
+        "mean_cost_no_abstain": 1.5714500828188527,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 20872.0,
+          "mean_cost": 1.5714500828188527,
+          "fn": 0,
+          "fp": 10436,
+          "tp": 2836,
+          "tn": 10,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9992471013401596
+        },
+        "mean_cost_with_abstain": 3.0483360939617525,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40488.0,
+          "mean_cost": 3.0483360939617525,
+          "fn": 0,
+          "fp": 4296,
+          "tp": 1006,
+          "tn": 6,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.39918686944737236
+        }
+      }
+    },
+    "sigmoid": {
+      "val_reality": {
+        "roc_auc": 0.6079040557904961,
+        "pr_auc": 0.3154530438888452,
+        "brier": 0.17054688936522383,
+        "ece": 0.024592693316775344,
+        "mean_cost_no_abstain": 1.5482933914306463,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2132.0,
+          "mean_cost": 1.5482933914306463,
+          "fn": 0,
+          "fp": 1066,
+          "tp": 311,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_time_only": {
+        "roc_auc": 0.6198848375418833,
+        "pr_auc": 0.27137641014247804,
+        "brier": 0.15029690747530494,
+        "ece": 0.007370680060340629,
+        "mean_cost_no_abstain": 1.6175922474841595,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8680.0,
+          "mean_cost": 1.6175922474841595,
+          "fn": 0,
+          "fp": 4340,
+          "tp": 1026,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 1.6466641818859487,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8836.0,
+          "mean_cost": 1.6466641818859487,
+          "fn": 0,
+          "fp": 4302,
+          "tp": 1006,
+          "tn": 0,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9891912038762579
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.608268138079726,
+        "pr_auc": 0.29550142578469646,
+        "brier": 0.16367600211617236,
+        "ece": 0.013973256538017618,
+        "mean_cost_no_abstain": 1.5729558801385333,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 20892.0,
+          "mean_cost": 1.5729558801385333,
+          "fn": 0,
+          "fp": 10446,
+          "tp": 2836,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 3.049239572353561,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40500.0,
+          "mean_cost": 3.049239572353561,
+          "fn": 0,
+          "fp": 4302,
+          "tp": 1006,
+          "tn": 0,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.3996386086432766
+        }
+      }
+    },
+    "isotonic": {
+      "val_reality": {
+        "roc_auc": 0.6086656853459458,
+        "pr_auc": 0.30689383263852277,
+        "brier": 0.1706270454440584,
+        "ece": 0.024847351397957067,
+        "mean_cost_no_abstain": 1.5482933914306463,
+        "cost_details_no_abstain": {
+          "n": 1377,
+          "total_cost": 2132.0,
+          "mean_cost": 1.5482933914306463,
+          "fn": 0,
+          "fp": 1066,
+          "tp": 311,
+          "tn": 0,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 1.0
+        },
+        "mean_cost_with_abstain": 4.0,
+        "abstain_rate": 1.0,
+        "cost_details_with_abstain": {
+          "n": 1377,
+          "total_cost": 5508.0,
+          "mean_cost": 4.0,
+          "fn": 0,
+          "fp": 0,
+          "tp": 0,
+          "tn": 0,
+          "abstain_count": 1377,
+          "abstain_rate": 1.0,
+          "alert_rate": 0.0
+        }
+      },
+      "val_time_only": {
+        "roc_auc": 0.6206602976976492,
+        "pr_auc": 0.26582427256037494,
+        "brier": 0.1504471818017821,
+        "ece": 0.008040530422626554,
+        "mean_cost_no_abstain": 1.615355944837868,
+        "cost_details_no_abstain": {
+          "n": 5366,
+          "total_cost": 8668.0,
+          "mean_cost": 1.615355944837868,
+          "fn": 0,
+          "fp": 4334,
+          "tp": 1026,
+          "tn": 6,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9988818486768543
+        },
+        "mean_cost_with_abstain": 1.6444278792396572,
+        "abstain_rate": 0.01080879612374208,
+        "cost_details_with_abstain": {
+          "n": 5366,
+          "total_cost": 8824.0,
+          "mean_cost": 1.6444278792396572,
+          "fn": 0,
+          "fp": 4296,
+          "tp": 1006,
+          "tn": 6,
+          "abstain_count": 58,
+          "abstain_rate": 0.01080879612374208,
+          "alert_rate": 0.9880730525531122
+        }
+      },
+      "val_union_all": {
+        "roc_auc": 0.608793507722029,
+        "pr_auc": 0.28851425177462314,
+        "brier": 0.16387181973799447,
+        "ece": 0.013942594322764528,
+        "mean_cost_no_abstain": 1.5729558801385333,
+        "cost_details_no_abstain": {
+          "n": 13282,
+          "total_cost": 20892.0,
+          "mean_cost": 1.5729558801385333,
+          "fn": 1,
+          "fp": 10436,
+          "tp": 2835,
+          "tn": 10,
+          "abstain_count": 0,
+          "abstain_rate": 0.0,
+          "alert_rate": 0.9991718114741756
+        },
+        "mean_cost_with_abstain": 3.0483360939617525,
+        "abstain_rate": 0.6003613913567234,
+        "cost_details_with_abstain": {
+          "n": 13282,
+          "total_cost": 40488.0,
+          "mean_cost": 3.0483360939617525,
+          "fn": 0,
+          "fp": 4296,
+          "tp": 1006,
+          "tn": 6,
+          "abstain_count": 7974,
+          "abstain_rate": 0.6003613913567234,
+          "alert_rate": 0.39918686944737236
+        }
+      }
+    }
+  },
+  "best_calibration_method": "sigmoid",
+  "threshold_sensitivity_val_time": {
+    "threshold_orig": 0.09090909090909091,
+    "threshold_doubled_fp": 0.16666666666666666,
+    "cost_at_fp2": {
+      "n": 5366,
+      "total_cost": 8836.0,
+      "mean_cost": 1.6466641818859487,
+      "fn": 0,
+      "fp": 4302,
+      "tp": 1006,
+      "tn": 0,
+      "abstain_count": 58,
+      "abstain_rate": 0.01080879612374208,
+      "alert_rate": 0.9891912038762579
+    },
+    "cost_at_fp4_old_threshold": {
+      "n": 5366,
+      "total_cost": 17440.0,
+      "mean_cost": 3.250093179276929,
+      "fn": 0,
+      "fp": 4302,
+      "tp": 1006,
+      "tn": 0,
+      "abstain_count": 58,
+      "abstain_rate": 0.01080879612374208,
+      "alert_rate": 0.9891912038762579
+    },
+    "cost_at_fp4_new_threshold": {
+      "n": 5366,
+      "total_cost": 15644.0,
+      "mean_cost": 2.9153932165486394,
+      "fn": 252,
+      "fp": 2593,
+      "tp": 754,
+      "tn": 1709,
+      "abstain_count": 58,
+      "abstain_rate": 0.01080879612374208,
+      "alert_rate": 0.623742079761461
+    }
+  },
+  "ood_detector_full": {
+    "n_known_tenants": 60,
+    "known_categories": {
+      "file_type": [
+        "csv",
+        "json",
+        "parquet",
+        "pdf",
+        "tar.gz",
+        "xlsx",
+        "xml",
+        "zip"
+      ],
+      "protocol": [
+        "azure-blob",
+        "gcs",
+        "https",
+        "s3",
+        "sftp"
+      ],
+      "source": [
+        "api",
+        "partner-push",
+        "scheduled",
+        "upload"
+      ],
+      "region": [
+        "ap-southeast-1",
+        "eu-central-1",
+        "eu-west-1",
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "numeric_bounds": {
+      "size_mb": [
+        0.05,
+        31951.838349999678
+      ],
+      "dest_latency_ms": [
+        0.0,
+        1213.0049999999974
+      ],
+      "queue_depth": [
+        0.0,
+        165.0
+      ],
+      "concurrent_jobs": [
+        0.0,
+        22.0
+      ]
+    },
+    "upper_quantile": 0.995
+  },
+  "ood_detector_train_core": {
+    "n_known_tenants": 48,
+    "known_categories": {
+      "file_type": [
+        "csv",
+        "json",
+        "parquet",
+        "pdf",
+        "tar.gz",
+        "xlsx",
+        "xml",
+        "zip"
+      ],
+      "protocol": [
+        "azure-blob",
+        "gcs",
+        "https",
+        "s3",
+        "sftp"
+      ],
+      "source": [
+        "api",
+        "partner-push",
+        "scheduled",
+        "upload"
+      ],
+      "region": [
+        "ap-southeast-1",
+        "eu-central-1",
+        "eu-west-1",
+        "us-east-1",
+        "us-west-2"
+      ]
+    },
+    "numeric_bounds": {
+      "size_mb": [
+        0.05,
+        30137.814400000032
+      ],
+      "dest_latency_ms": [
+        0.0,
+        1213.4150000000009
+      ],
+      "queue_depth": [
+        0.0,
+        165.0
+      ],
+      "concurrent_jobs": [
+        0.0,
+        22.0
+      ]
+    },
+    "upper_quantile": 0.995
+  }
+}

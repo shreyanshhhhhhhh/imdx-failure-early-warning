@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: imdx-failure-early-warning
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: MODEL_DIR
+        value: /app/artifacts
+      - key: MODEL_VERSION
+        value: v1.0.0
+      - key: RANDOM_SEED
+        value: "42"

@@ -1,0 +1,18 @@
+# Environments and secrets
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary prediction outputs
+pred*.csv
+*.tmp

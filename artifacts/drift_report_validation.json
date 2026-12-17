@@ -1,0 +1,1154 @@
+{
+  "reference": "Jan-May 2026 (48 training tenants)",
+  "full_june_vs_train": {
+    "batch_name": "val_june_all",
+    "ref_rows": 26718,
+    "batch_rows": 6743,
+    "flagged_features": [
+      "tenant_id"
+    ],
+    "numeric": [
+      {
+        "feature": "size_mb",
+        "psi": 0.0025,
+        "ks_stat": 0.0146,
+        "ks_pvalue": 0.196998,
+        "ref_mean": 853.053,
+        "batch_mean": 969.372,
+        "ref_p90": 1344.0,
+        "batch_p90": 1503.034,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "concurrent_jobs",
+        "psi": 0.0011,
+        "ks_stat": 0.0048,
+        "ks_pvalue": 0.999621,
+        "ref_mean": 10.004,
+        "batch_mean": 9.982,
+        "ref_p90": 18.0,
+        "batch_p90": 18.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "queue_depth",
+        "psi": 0.004,
+        "ks_stat": 0.0153,
+        "ks_pvalue": 0.158711,
+        "ref_mean": 74.988,
+        "batch_mean": 74.3,
+        "ref_p90": 136.0,
+        "batch_p90": 135.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "dest_latency_ms",
+        "psi": 0.001,
+        "ks_stat": 0.0121,
+        "ks_pvalue": 0.40468,
+        "ref_mean": 112.049,
+        "batch_mean": 113.242,
+        "ref_p90": 254.3,
+        "batch_p90": 255.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "chunk_size_mb",
+        "psi": 0.0004,
+        "ks_stat": 0.0037,
+        "ks_pvalue": 1.0,
+        "ref_mean": 24.76,
+        "batch_mean": 24.602,
+        "ref_p90": 64.0,
+        "batch_p90": 64.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "hour_of_day",
+        "psi": 0.0021,
+        "ks_stat": 0.0149,
+        "ks_pvalue": 0.179114,
+        "ref_mean": 11.486,
+        "batch_mean": 11.609,
+        "ref_p90": 21.0,
+        "batch_p90": 21.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "day_of_week",
+        "psi": 0.0103,
+        "ks_stat": 0.0454,
+        "ks_pvalue": 0.0,
+        "ref_mean": 3.048,
+        "batch_mean": 2.894,
+        "ref_p90": 6.0,
+        "batch_p90": 6.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "quota_warning",
+        "psi": 0.0007,
+        "ks_stat": 0.0072,
+        "ks_pvalue": 0.942514,
+        "ref_mean": 0.081,
+        "batch_mean": 0.074,
+        "ref_p90": 0.0,
+        "batch_p90": 0.0,
+        "severity": "ok",
+        "flagged": false
+      }
+    ],
+    "categorical": [
+      {
+        "feature": "tenant_id",
+        "psi": 1.0955,
+        "n_unseen_values": 12,
+        "unseen_values_sample": [
+          "tenant_005",
+          "tenant_006",
+          "tenant_012",
+          "tenant_023",
+          "tenant_032",
+          "tenant_034",
+          "tenant_039",
+          "tenant_040",
+          "tenant_047",
+          "tenant_053"
+        ],
+        "unseen_row_rate": 0.2042,
+        "severity": "high",
+        "flagged": true
+      },
+      {
+        "feature": "file_type",
+        "psi": 0.0016,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "protocol",
+        "psi": 0.0006,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "source",
+        "psi": 0.0005,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "region",
+        "psi": 0.0016,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      }
+    ]
+  },
+  "val_reality_vs_train": {
+    "batch_name": "val_reality_june_unseen_tenants",
+    "ref_rows": 26718,
+    "batch_rows": 1377,
+    "flagged_features": [
+      "tenant_id"
+    ],
+    "numeric": [
+      {
+        "feature": "size_mb",
+        "psi": 0.0056,
+        "ks_stat": 0.0257,
+        "ks_pvalue": 0.34461,
+        "ref_mean": 853.053,
+        "batch_mean": 1006.161,
+        "ref_p90": 1344.0,
+        "batch_p90": 1318.202,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "concurrent_jobs",
+        "psi": 0.0053,
+        "ks_stat": 0.0273,
+        "ks_pvalue": 0.279544,
+        "ref_mean": 10.004,
+        "batch_mean": 10.265,
+        "ref_p90": 18.0,
+        "batch_p90": 18.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "queue_depth",
+        "psi": 0.0126,
+        "ks_stat": 0.0329,
+        "ks_pvalue": 0.115613,
+        "ref_mean": 74.988,
+        "batch_mean": 73.379,
+        "ref_p90": 136.0,
+        "batch_p90": 134.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "dest_latency_ms",
+        "psi": 0.0112,
+        "ks_stat": 0.0202,
+        "ks_pvalue": 0.650033,
+        "ref_mean": 112.049,
+        "batch_mean": 115.489,
+        "ref_p90": 254.3,
+        "batch_p90": 283.8,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "chunk_size_mb",
+        "psi": 0.0013,
+        "ks_stat": 0.0175,
+        "ks_pvalue": 0.810068,
+        "ref_mean": 24.76,
+        "batch_mean": 24.224,
+        "ref_p90": 64.0,
+        "batch_p90": 64.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "hour_of_day",
+        "psi": 0.0019,
+        "ks_stat": 0.014,
+        "ks_pvalue": 0.957323,
+        "ref_mean": 11.486,
+        "batch_mean": 11.445,
+        "ref_p90": 21.0,
+        "batch_p90": 21.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "day_of_week",
+        "psi": 0.0108,
+        "ks_stat": 0.0444,
+        "ks_pvalue": 0.011148,
+        "ref_mean": 3.048,
+        "batch_mean": 2.908,
+        "ref_p90": 6.0,
+        "batch_p90": 6.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "quota_warning",
+        "psi": 0.0004,
+        "ks_stat": 0.0055,
+        "ks_pvalue": 1.0,
+        "ref_mean": 0.081,
+        "batch_mean": 0.086,
+        "ref_p90": 0.0,
+        "batch_p90": 0.0,
+        "severity": "ok",
+        "flagged": false
+      }
+    ],
+    "categorical": [
+      {
+        "feature": "tenant_id",
+        "psi": 12.0348,
+        "n_unseen_values": 12,
+        "unseen_values_sample": [
+          "tenant_005",
+          "tenant_006",
+          "tenant_012",
+          "tenant_023",
+          "tenant_032",
+          "tenant_034",
+          "tenant_039",
+          "tenant_040",
+          "tenant_047",
+          "tenant_053"
+        ],
+        "unseen_row_rate": 1.0,
+        "severity": "high",
+        "flagged": true
+      },
+      {
+        "feature": "file_type",
+        "psi": 0.0039,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "protocol",
+        "psi": 0.0037,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "source",
+        "psi": 0.0038,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      },
+      {
+        "feature": "region",
+        "psi": 0.0014,
+        "n_unseen_values": 0,
+        "unseen_values_sample": [],
+        "unseen_row_rate": 0.0,
+        "severity": "ok",
+        "flagged": false
+      }
+    ]
+  },
+  "weekly_june_reports": [
+    {
+      "batch_name": "val_week_2026-06-01/2026-06-07",
+      "ref_rows": 26718,
+      "batch_rows": 1556,
+      "flagged_features": [
+        "tenant_id"
+      ],
+      "numeric": [
+        {
+          "feature": "size_mb",
+          "psi": 0.0079,
+          "ks_stat": 0.0207,
+          "ks_pvalue": 0.547913,
+          "ref_mean": 853.053,
+          "batch_mean": 935.664,
+          "ref_p90": 1344.0,
+          "batch_p90": 1359.98,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "concurrent_jobs",
+          "psi": 0.0077,
+          "ks_stat": 0.0229,
+          "ks_pvalue": 0.415045,
+          "ref_mean": 10.004,
+          "batch_mean": 9.798,
+          "ref_p90": 18.0,
+          "batch_p90": 18.5,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "queue_depth",
+          "psi": 0.0037,
+          "ks_stat": 0.0181,
+          "ks_pvalue": 0.711931,
+          "ref_mean": 74.988,
+          "batch_mean": 74.026,
+          "ref_p90": 136.0,
+          "batch_p90": 135.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "dest_latency_ms",
+          "psi": 0.0093,
+          "ks_stat": 0.0238,
+          "ks_pvalue": 0.368376,
+          "ref_mean": 112.049,
+          "batch_mean": 119.387,
+          "ref_p90": 254.3,
+          "batch_p90": 247.5,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "chunk_size_mb",
+          "psi": 0.0009,
+          "ks_stat": 0.0145,
+          "ks_pvalue": 0.913709,
+          "ref_mean": 24.76,
+          "batch_mean": 25.116,
+          "ref_p90": 64.0,
+          "batch_p90": 64.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "hour_of_day",
+          "psi": 0.0017,
+          "ks_stat": 0.0164,
+          "ks_pvalue": 0.818808,
+          "ref_mean": 11.486,
+          "batch_mean": 11.396,
+          "ref_p90": 21.0,
+          "batch_p90": 21.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "day_of_week",
+          "psi": 0.0007,
+          "ks_stat": 0.0074,
+          "ks_pvalue": 0.999997,
+          "ref_mean": 3.048,
+          "batch_mean": 3.042,
+          "ref_p90": 6.0,
+          "batch_p90": 6.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "quota_warning",
+          "psi": 0.0,
+          "ks_stat": 0.0012,
+          "ks_pvalue": 1.0,
+          "ref_mean": 0.081,
+          "batch_mean": 0.08,
+          "ref_p90": 0.0,
+          "batch_p90": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ],
+      "categorical": [
+        {
+          "feature": "tenant_id",
+          "psi": 1.0906,
+          "n_unseen_values": 12,
+          "unseen_values_sample": [
+            "tenant_005",
+            "tenant_006",
+            "tenant_012",
+            "tenant_023",
+            "tenant_032",
+            "tenant_034",
+            "tenant_039",
+            "tenant_040",
+            "tenant_047",
+            "tenant_053"
+          ],
+          "unseen_row_rate": 0.1992,
+          "severity": "high",
+          "flagged": true
+        },
+        {
+          "feature": "file_type",
+          "psi": 0.0008,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "protocol",
+          "psi": 0.0009,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "source",
+          "psi": 0.0036,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "region",
+          "psi": 0.0041,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "batch_name": "val_week_2026-06-08/2026-06-14",
+      "ref_rows": 26718,
+      "batch_rows": 1529,
+      "flagged_features": [
+        "tenant_id"
+      ],
+      "numeric": [
+        {
+          "feature": "size_mb",
+          "psi": 0.0075,
+          "ks_stat": 0.0361,
+          "ks_pvalue": 0.044621,
+          "ref_mean": 853.053,
+          "batch_mean": 957.26,
+          "ref_p90": 1344.0,
+          "batch_p90": 1477.662,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "concurrent_jobs",
+          "psi": 0.0058,
+          "ks_stat": 0.0182,
+          "ks_pvalue": 0.718976,
+          "ref_mean": 10.004,
+          "batch_mean": 9.85,
+          "ref_p90": 18.0,
+          "batch_p90": 18.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "queue_depth",
+          "psi": 0.0085,
+          "ks_stat": 0.0146,
+          "ks_pvalue": 0.911502,
+          "ref_mean": 74.988,
+          "batch_mean": 75.357,
+          "ref_p90": 136.0,
+          "batch_p90": 135.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "dest_latency_ms",
+          "psi": 0.006,
+          "ks_stat": 0.017,
+          "ks_pvalue": 0.788175,
+          "ref_mean": 112.049,
+          "batch_mean": 114.392,
+          "ref_p90": 254.3,
+          "batch_p90": 275.2,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "chunk_size_mb",
+          "psi": 0.0014,
+          "ks_stat": 0.0122,
+          "ks_pvalue": 0.980224,
+          "ref_mean": 24.76,
+          "batch_mean": 24.586,
+          "ref_p90": 64.0,
+          "batch_p90": 64.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "hour_of_day",
+          "psi": 0.0092,
+          "ks_stat": 0.025,
+          "ks_pvalue": 0.319775,
+          "ref_mean": 11.486,
+          "batch_mean": 11.668,
+          "ref_p90": 21.0,
+          "batch_p90": 21.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "day_of_week",
+          "psi": 0.0008,
+          "ks_stat": 0.0083,
+          "ks_pvalue": 0.999953,
+          "ref_mean": 3.048,
+          "batch_mean": 3.065,
+          "ref_p90": 6.0,
+          "batch_p90": 6.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "quota_warning",
+          "psi": 0.0004,
+          "ks_stat": 0.0057,
+          "ks_pvalue": 1.0,
+          "ref_mean": 0.081,
+          "batch_mean": 0.075,
+          "ref_p90": 0.0,
+          "batch_p90": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ],
+      "categorical": [
+        {
+          "feature": "tenant_id",
+          "psi": 1.1771,
+          "n_unseen_values": 12,
+          "unseen_values_sample": [
+            "tenant_005",
+            "tenant_006",
+            "tenant_012",
+            "tenant_023",
+            "tenant_032",
+            "tenant_034",
+            "tenant_039",
+            "tenant_040",
+            "tenant_047",
+            "tenant_053"
+          ],
+          "unseen_row_rate": 0.2099,
+          "severity": "high",
+          "flagged": true
+        },
+        {
+          "feature": "file_type",
+          "psi": 0.0051,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "protocol",
+          "psi": 0.0026,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "source",
+          "psi": 0.0003,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "region",
+          "psi": 0.0042,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "batch_name": "val_week_2026-06-15/2026-06-21",
+      "ref_rows": 26718,
+      "batch_rows": 1531,
+      "flagged_features": [
+        "tenant_id"
+      ],
+      "numeric": [
+        {
+          "feature": "size_mb",
+          "psi": 0.0061,
+          "ks_stat": 0.0229,
+          "ks_pvalue": 0.42861,
+          "ref_mean": 853.053,
+          "batch_mean": 889.562,
+          "ref_p90": 1344.0,
+          "batch_p90": 1502.57,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "concurrent_jobs",
+          "psi": 0.0043,
+          "ks_stat": 0.0155,
+          "ks_pvalue": 0.870384,
+          "ref_mean": 10.004,
+          "batch_mean": 10.084,
+          "ref_p90": 18.0,
+          "batch_p90": 18.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "queue_depth",
+          "psi": 0.0071,
+          "ks_stat": 0.0225,
+          "ks_pvalue": 0.449179,
+          "ref_mean": 74.988,
+          "batch_mean": 75.424,
+          "ref_p90": 136.0,
+          "batch_p90": 135.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "dest_latency_ms",
+          "psi": 0.003,
+          "ks_stat": 0.0188,
+          "ks_pvalue": 0.675295,
+          "ref_mean": 112.049,
+          "batch_mean": 104.914,
+          "ref_p90": 254.3,
+          "batch_p90": 232.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "chunk_size_mb",
+          "psi": 0.0014,
+          "ks_stat": 0.0117,
+          "ks_pvalue": 0.98733,
+          "ref_mean": 24.76,
+          "batch_mean": 24.392,
+          "ref_p90": 64.0,
+          "batch_p90": 64.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "hour_of_day",
+          "psi": 0.0103,
+          "ks_stat": 0.0168,
+          "ks_pvalue": 0.802071,
+          "ref_mean": 11.486,
+          "batch_mean": 11.582,
+          "ref_p90": 21.0,
+          "batch_p90": 21.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "day_of_week",
+          "psi": 0.0021,
+          "ks_stat": 0.0097,
+          "ks_pvalue": 0.998961,
+          "ref_mean": 3.048,
+          "batch_mean": 3.041,
+          "ref_p90": 6.0,
+          "batch_p90": 6.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "quota_warning",
+          "psi": 0.0017,
+          "ks_stat": 0.011,
+          "ks_pvalue": 0.994074,
+          "ref_mean": 0.081,
+          "batch_mean": 0.07,
+          "ref_p90": 0.0,
+          "batch_p90": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ],
+      "categorical": [
+        {
+          "feature": "tenant_id",
+          "psi": 1.1132,
+          "n_unseen_values": 12,
+          "unseen_values_sample": [
+            "tenant_005",
+            "tenant_006",
+            "tenant_012",
+            "tenant_023",
+            "tenant_032",
+            "tenant_034",
+            "tenant_039",
+            "tenant_040",
+            "tenant_047",
+            "tenant_053"
+          ],
+          "unseen_row_rate": 0.2038,
+          "severity": "high",
+          "flagged": true
+        },
+        {
+          "feature": "file_type",
+          "psi": 0.0076,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "protocol",
+          "psi": 0.0013,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "source",
+          "psi": 0.0002,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "region",
+          "psi": 0.002,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "batch_name": "val_week_2026-06-22/2026-06-28",
+      "ref_rows": 26718,
+      "batch_rows": 1697,
+      "flagged_features": [
+        "tenant_id"
+      ],
+      "numeric": [
+        {
+          "feature": "size_mb",
+          "psi": 0.0077,
+          "ks_stat": 0.0199,
+          "ks_pvalue": 0.542359,
+          "ref_mean": 853.053,
+          "batch_mean": 1030.635,
+          "ref_p90": 1344.0,
+          "batch_p90": 1591.788,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "concurrent_jobs",
+          "psi": 0.0061,
+          "ks_stat": 0.0118,
+          "ks_pvalue": 0.977703,
+          "ref_mean": 10.004,
+          "batch_mean": 10.035,
+          "ref_p90": 18.0,
+          "batch_p90": 18.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "queue_depth",
+          "psi": 0.0036,
+          "ks_stat": 0.0205,
+          "ks_pvalue": 0.508577,
+          "ref_mean": 74.988,
+          "batch_mean": 73.655,
+          "ref_p90": 136.0,
+          "batch_p90": 135.4,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "dest_latency_ms",
+          "psi": 0.0079,
+          "ks_stat": 0.0124,
+          "ks_pvalue": 0.964054,
+          "ref_mean": 112.049,
+          "batch_mean": 117.846,
+          "ref_p90": 254.3,
+          "batch_p90": 275.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "chunk_size_mb",
+          "psi": 0.0005,
+          "ks_stat": 0.0086,
+          "ks_pvalue": 0.999752,
+          "ref_mean": 24.76,
+          "batch_mean": 24.387,
+          "ref_p90": 64.0,
+          "batch_p90": 64.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "hour_of_day",
+          "psi": 0.0084,
+          "ks_stat": 0.0336,
+          "ks_pvalue": 0.053291,
+          "ref_mean": 11.486,
+          "batch_mean": 11.866,
+          "ref_p90": 21.0,
+          "batch_p90": 21.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "day_of_week",
+          "psi": 0.0024,
+          "ks_stat": 0.0147,
+          "ks_pvalue": 0.876521,
+          "ref_mean": 3.048,
+          "batch_mean": 3.073,
+          "ref_p90": 6.0,
+          "batch_p90": 6.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "quota_warning",
+          "psi": 0.0019,
+          "ks_stat": 0.0113,
+          "ks_pvalue": 0.984937,
+          "ref_mean": 0.081,
+          "batch_mean": 0.07,
+          "ref_p90": 0.0,
+          "batch_p90": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ],
+      "categorical": [
+        {
+          "feature": "tenant_id",
+          "psi": 1.1101,
+          "n_unseen_values": 12,
+          "unseen_values_sample": [
+            "tenant_005",
+            "tenant_006",
+            "tenant_012",
+            "tenant_023",
+            "tenant_032",
+            "tenant_034",
+            "tenant_039",
+            "tenant_040",
+            "tenant_047",
+            "tenant_053"
+          ],
+          "unseen_row_rate": 0.2027,
+          "severity": "high",
+          "flagged": true
+        },
+        {
+          "feature": "file_type",
+          "psi": 0.0021,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "protocol",
+          "psi": 0.0017,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "source",
+          "psi": 0.0037,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "region",
+          "psi": 0.0041,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ]
+    },
+    {
+      "batch_name": "val_week_2026-06-29/2026-07-05",
+      "ref_rows": 26718,
+      "batch_rows": 430,
+      "flagged_features": [
+        "day_of_week",
+        "tenant_id"
+      ],
+      "numeric": [
+        {
+          "feature": "size_mb",
+          "psi": 0.016,
+          "ks_stat": 0.0534,
+          "ks_pvalue": 0.173039,
+          "ref_mean": 853.053,
+          "batch_mean": 1176.808,
+          "ref_p90": 1344.0,
+          "batch_p90": 1398.436,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "concurrent_jobs",
+          "psi": 0.0246,
+          "ks_stat": 0.0561,
+          "ks_pvalue": 0.134681,
+          "ref_mean": 10.004,
+          "batch_mean": 10.535,
+          "ref_p90": 18.0,
+          "batch_p90": 18.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "queue_depth",
+          "psi": 0.0381,
+          "ks_stat": 0.0774,
+          "ks_pvalue": 0.01191,
+          "ref_mean": 74.988,
+          "batch_mean": 70.07,
+          "ref_p90": 136.0,
+          "batch_p90": 134.1,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "dest_latency_ms",
+          "psi": 0.0215,
+          "ks_stat": 0.049,
+          "ks_pvalue": 0.253003,
+          "ref_mean": 112.049,
+          "batch_mean": 98.395,
+          "ref_p90": 254.3,
+          "batch_p90": 230.2,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "chunk_size_mb",
+          "psi": 0.002,
+          "ks_stat": 0.0151,
+          "ks_pvalue": 0.999962,
+          "ref_mean": 24.76,
+          "batch_mean": 24.4,
+          "ref_p90": 64.0,
+          "batch_p90": 64.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "hour_of_day",
+          "psi": 0.0105,
+          "ks_stat": 0.0229,
+          "ks_pvalue": 0.975629,
+          "ref_mean": 11.486,
+          "batch_mean": 11.249,
+          "ref_p90": 21.0,
+          "batch_p90": 21.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "day_of_week",
+          "psi": 6.3866,
+          "ks_stat": 0.7227,
+          "ks_pvalue": 0.0,
+          "ref_mean": 3.048,
+          "batch_mean": 0.514,
+          "ref_p90": 6.0,
+          "batch_p90": 1.0,
+          "severity": "high",
+          "flagged": true
+        },
+        {
+          "feature": "quota_warning",
+          "psi": 0.0002,
+          "ks_stat": 0.0041,
+          "ks_pvalue": 1.0,
+          "ref_mean": 0.081,
+          "batch_mean": 0.077,
+          "ref_p90": 0.0,
+          "batch_p90": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ],
+      "categorical": [
+        {
+          "feature": "tenant_id",
+          "psi": 1.3133,
+          "n_unseen_values": 12,
+          "unseen_values_sample": [
+            "tenant_005",
+            "tenant_006",
+            "tenant_012",
+            "tenant_023",
+            "tenant_032",
+            "tenant_034",
+            "tenant_039",
+            "tenant_040",
+            "tenant_047",
+            "tenant_053"
+          ],
+          "unseen_row_rate": 0.2093,
+          "severity": "high",
+          "flagged": true
+        },
+        {
+          "feature": "file_type",
+          "psi": 0.002,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "protocol",
+          "psi": 0.0109,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "source",
+          "psi": 0.0062,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        },
+        {
+          "feature": "region",
+          "psi": 0.0135,
+          "n_unseen_values": 0,
+          "unseen_values_sample": [],
+          "unseen_row_rate": 0.0,
+          "severity": "ok",
+          "flagged": false
+        }
+      ]
+    }
+  ]
+}
