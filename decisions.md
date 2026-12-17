@@ -126,7 +126,14 @@ Measured on `val_time_only` (`n = 5,366`, 58 OOD rows in review):
 
 ---
 
-## AI Usage Log (3 Specific Incidents Caught & Fixed)
+## AI Usage Log
+
+**Main prompts / tasks asked of the AI assistant (Google Antigravity):**
+- Explored `train.csv` distributions, monthly/weekly drift, and leakage signals against `data_dictionary.md`.
+- Drafted and iterated on the modular Python pipeline (`src/config.py`, `features.py`, `validation.py`, `models.py`, `train.py`, `drift_report.py`, `predict.py`, `api.py`), `pytest` suite, `Makefile`, and `Dockerfile`.
+- Diagnosed and resolved a Render Free-tier Docker build timeout (reusing pre-built `artifacts/model_bundle.joblib`) and added the root `GET /` route.
+
+**3 specific times an AI output was incomplete, misleading, or broken — and how it was caught and fixed:**
 
 1. **Partial-week `day_of_week` PSI spike in `drift_report.py`**:  
    - *What happened*: Running the initial PSI binning logic on `val_week_2026-06-29/2026-07-05` flagged `day_of_week` with `PSI = 6.3866`.  

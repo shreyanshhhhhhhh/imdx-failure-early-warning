@@ -35,12 +35,12 @@ def engineer_features(df: pd.DataFrame) -> pd.DataFrame:
 
     size_mb = pd.to_numeric(df["size_mb"], errors="coerce").astype(float)
     chunk_size_mb = pd.to_numeric(df["chunk_size_mb"], errors="coerce").astype(float)
-    hour_of_day = pd.to_numeric(df["hour_of_day"], errors="coerce").astype(int)
-    day_of_week = pd.to_numeric(df["day_of_week"], errors="coerce").astype(int)
+    hour_of_day = pd.to_numeric(df["hour_of_day"], errors="coerce").fillna(-1).astype(int)
+    day_of_week = pd.to_numeric(df["day_of_week"], errors="coerce").fillna(-1).astype(int)
     concurrent_jobs = pd.to_numeric(df["concurrent_jobs"], errors="coerce").astype(float)
     queue_depth = pd.to_numeric(df["queue_depth"], errors="coerce").astype(float)
     dest_latency_ms = pd.to_numeric(df["dest_latency_ms"], errors="coerce").astype(float)
-    quota_warning = pd.to_numeric(df["quota_warning"], errors="coerce").astype(int)
+    quota_warning = pd.to_numeric(df["quota_warning"], errors="coerce").fillna(0).astype(int)
 
     out["size_mb"] = size_mb
     out["log_size_mb"] = np.log1p(np.clip(size_mb, a_min=0.0, a_max=None))
