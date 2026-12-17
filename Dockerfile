@@ -17,10 +17,11 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY data/ ./data/
 COPY src/ ./src/
+COPY artifacts/ ./artifacts/
 COPY drift_report.py Makefile .env.example ./
 
-# Build model artifacts reproducibly inside image so /predict is immediately ready
-RUN python -m src.train
+# Reuse pre-built artifacts when present (avoids slow CV retraining on free-tier builders)
+RUN test -f artifacts/model_bundle.joblib || python -m src.train
 
 EXPOSE 8000
 
