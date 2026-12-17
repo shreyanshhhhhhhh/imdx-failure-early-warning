@@ -16,9 +16,9 @@
 | 5 | Cost-matrix threshold (`20:2:4`) + abstain (`review`) rule | **Done & Verified** | `OPTIMAL_ALERT_THRESHOLD = 2/22 = 0.0909`, `OutOfDistributionDetector` in `src/features.py` |
 | 6 | `drift_report.py` (PSI, KS, unseen categories) on val weeks | **Done & Verified** | `drift_report.py`, `src/drift_report.py`, `artifacts/drift_report_validation.md` |
 | 7 | Faithful top-3 explanations per prediction | **Done & Verified** | Exact C++ TreeSHAP via LightGBM `pred_contrib=True` in `src/models.py` |
-| 8 | FastAPI `/predict` & `/predict/batch` (<2s/1k rows, 422s) | **Tested Locally** | `src/api.py`, `tests/test_pipeline.py` (live public URL pending user push/Render deploy — see Stand-ins) |
+| 8 | FastAPI `/predict` & `/predict/batch` (<2s/1k rows, 422s) | **Done & Live Verified** | `src/api.py`, `tests/test_pipeline.py` (`0.24s`/1k rows locally); live at `https://imdx-failure-early-warning.onrender.com` |
 | 9 | `make predict INPUT=future.csv OUTPUT=pred.csv` | **Done & Verified** | `Makefile`, `src/predict.py`, tested with post-June dates & unseen tenants/categories |
-| 10 | Docker, `.env.example`, `Makefile`, clean-clone reproducibility | **Done (Docker file ready)** | `Dockerfile`, `.env.example`, `Makefile`, `render.yaml` |
+| 10 | Docker, `.env.example`, `Makefile`, clean-clone reproducibility | **Done & Verified** | `Dockerfile`, `.env.example`, `Makefile`, `render.yaml` (deployed on Render Docker runtime) |
 
 ---
 
@@ -26,7 +26,7 @@
 
 | Area | Assumption / Stand-in | Rationale & Impact |
 |---|---|---|
-| **Public API Hosting** | `Dockerfile` and `render.yaml` are provided and all API endpoints + latency (`< 2s` for 1,000 rows) are verified locally via `TestClient` / `uvicorn`. Live public URL is not provisioned yet because deployment requires the candidate's Render/cloud account after pushing to GitHub. | Marked honestly as tested locally; `make run`, `make predict`, and `make serve` work cleanly from a clean clone. |
+| **Public API Hosting (Render Free Tier)** | Hosted live via Docker on Render Free tier (`512 MB RAM`) at `https://imdx-failure-early-warning.onrender.com`. Free instances spin down after ~15 min of inactivity. | Cold-start requests after idle take ~30–50s to wake; `Dockerfile` reuses pre-built `artifacts/model_bundle.joblib` when present so builds complete in ~1–2 min while `make run` still retrains from `train.csv`. |
 | **GNU Make on Windows** | Local Windows environment uses `mingw32-make` (or direct Python calls), while `Makefile` targets use standard POSIX `make` syntax (`PYTHON ?= python`). | Ensures `make run` and `make predict INPUT=... OUTPUT=...` work unmodified on Linux/macOS/Docker evaluation runners. |
 | **`tenant_id` in Model Features** | Excluded `tenant_id` from predictive features and used it strictly for `GroupKFold` validation and OOD abstain detection. | Prevents memorizing per-tenant failure rates that do not transfer to unseen future tenants. |
 | **Decision Threshold vs `review` Cost** | With `FN=20, FP=2`, pure Bayes threshold `2/22 = 0.0909` sits below almost all calibrated predictions (`min p_fail ~ 0.092`), so in-distribution predictions alert aggressively (`>98%`). `review` (`cost=4`) is reserved for OOD inputs where `p_fail` cannot be trusted. | Prevents paying cost `4` on known-distribution traffic where alerting costs at most `2`, while protecting against catastrophic `FN=20` misses on unfamiliar inputs. |

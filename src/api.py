@@ -135,6 +135,17 @@ def _records_to_responses(records: list[JobStartFeatures], bundle: ModelBundle) 
     return responses
 
 
+@app.get("/")
+def root() -> dict[str, Any]:
+    return {
+        "service": "IMDX Failure Early-Warning API",
+        "status": "ok",
+        "docs": "/docs",
+        "health": "/health",
+        "endpoints": ["POST /predict", "POST /predict/batch"],
+    }
+
+
 @app.get("/health")
 def health() -> dict[str, Any]:
     bundle_ready = MODEL_BUNDLE_PATH.exists()

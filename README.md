@@ -62,6 +62,8 @@ make serve
 
 ## API Endpoints
 
+- **Live URL:** `https://imdx-failure-early-warning.onrender.com` (Swagger UI: `/docs`)
+- `GET /` — service overview & endpoint links
 - `GET /health` — liveness & loaded model version
 - `POST /predict` — returns `{job_id, p_fail, decision, decision_code, reasons, model_version}`
 - `POST /predict/batch` — scores up to 5,000 jobs (`1,000` rows in `< 0.5s` locally)
